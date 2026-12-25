@@ -80,57 +80,103 @@
     }
 
     /* Đèn lồng & câu đối hai bên (chỉ hiện màn hình rộng) */
+    /* Mặc định trên điện thoại: xếp ngang gọn, đủ chỗ hiển thị */
     .side-decor {
-      position: fixed;
-      top: 24px;
-      z-index: 1;
-      display: none;
-      flex-direction: column;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: row;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 424px;
       pointer-events: none;
-    }
-    .side-decor.left { left: 26px; }
-    .side-decor.right { right: 26px; }
-
-    @media (min-width: 960px) {
-      .side-decor { display: flex; }
     }
 
     .lantern {
-      width: 64px;
-      height: 56px;
-      border-radius: 26px;
+      flex-shrink: 0;
+      width: 44px;
+      height: 36px;
+      border-radius: 18px;
       background: radial-gradient(circle at 35% 30%, #fbbf24, #b91c1c 75%);
       border: 1.5px solid rgba(255, 243, 176, 0.8);
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 0.9rem;
       color: #fff3b0;
       animation: lanternSwing 3.4s ease-in-out infinite alternate;
     }
-    .side-decor.right .lantern { animation-delay: -1.6s; }
+
+    .couplet {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(92, 9, 15, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fff3b0;
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Màn hình rộng: đưa về 2 mép dọc như thiết kế gốc */
+    @media (min-width: 960px) {
+      body {
+        flex-direction: row;
+        overflow: hidden;
+      }
+
+      .side-decor {
+        position: fixed;
+        top: 24px;
+        bottom: 24px;
+        width: auto;
+        max-width: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 14px;
+        z-index: 1;
+      }
+      .side-decor.left { left: 26px; }
+      .side-decor.right {
+        right: 26px;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+      }
+
+      .lantern {
+        width: 64px;
+        height: 56px;
+        border-radius: 26px;
+        font-size: 1.25rem;
+      }
+      .side-decor.right .lantern { animation-delay: -1.6s; }
+
+      .couplet {
+        flex: 0 1 auto;
+        max-height: calc(100dvh - 160px);
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        padding: 16px 8px;
+        border-radius: 14px;
+        letter-spacing: 0.14em;
+        font-size: 0.92rem;
+        white-space: normal;
+      }
+    }
 
     @keyframes lanternSwing {
       from { transform: rotate(-4deg); }
       to { transform: rotate(4deg); }
-    }
-
-    .couplet {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      padding: 16px 8px;
-      border-radius: 14px;
-      background: rgba(92, 9, 15, 0.78);
-      border: 1px solid rgba(251, 191, 36, 0.65);
-      color: #fff3b0;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     /* Thiệp chính */
